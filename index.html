@@ -126,7 +126,7 @@ td:first-child{color:#8aa0b0;width:46%;padding-right:8px}
    <select id="pal"><option value="ifc">IFC: dark green</option><option value="som">SOM ask: clear glass</option><option value="sea">Deep-sea blue</option><option value="warm">Warm white</option></select>
    <div class="warn" id="palnote">The SOM request (clear glass, RGB) does not match the IFC (dark green, unlit crystals). Shown for comparison only.</div>
    <label class="row"><span>Glass opacity</span><input id="opa" type="range" min="0.15" max="1" step="0.01" value="0.62"><span class="v" id="opa-v"></span></label>
-   <label class="row"><span>Plate opacity</span><input id="plop" type="range" min="0.1" max="1" step="0.01" value="1"><span class="v" id="plop-v"></span></label>
+   <label class="row"><span>Panel box opacity</span><input id="plop" type="range" min="0.1" max="1" step="0.01" value="1"><span class="v" id="plop-v"></span></label>
    <label class="row"><span>Light intensity</span><input id="emi" type="range" min="0" max="2" step="0.05" value="1"><span class="v" id="emi-v"></span></label>
 
    <h3>Fin height &amp; dome</h3>
@@ -134,13 +134,13 @@ td:first-child{color:#8aa0b0;width:46%;padding-right:8px}
    <label class="row"><span>Min height</span><input id="fhmin" type="range" min="0.15" max="0.5" step="0.01" value="0.3"><span class="v" id="fhmin-v"></span></label>
    <label class="row"><span>Dome shape</span><input id="domes" type="range" min="0" max="1.5" step="0.05" value="1"><span class="v" id="domes-v"></span></label>
    <h3>Fins</h3>
-   <label class="row"><span>Fin spacing</span><input id="sp" type="range" min="0.1" max="0.2" step="0.005" value="0.118"><span class="v" id="sp-v">118 mm</span></label>
+   <label class="row"><span>Fin grid pitch</span><input id="sp" type="range" min="0.14" max="0.22" step="0.002" value="0.152"><span class="v" id="sp-v">152 mm</span></label>
    <div class="chips"><button class="btn" id="shuffle">Reshuffle fin layout</button></div>
 
    <h3>Show</h3>
    <div class="chk">
     <label><input type="checkbox" id="t-fins" checked>Fins</label>
-    <label><input type="checkbox" id="t-plates" checked>Plates</label>
+    <label><input type="checkbox" id="t-plates" checked>Panels + hooks</label>
     <label><input type="checkbox" id="t-cables" checked>Cables &amp; winches</label>
     <label><input type="checkbox" id="t-ceil" checked>Ceiling slab</label>
     <label><input type="checkbox" id="t-figs">Scale figures</label>
@@ -152,7 +152,7 @@ td:first-child{color:#8aa0b0;width:46%;padding-right:8px}
     <div class="stat"><b id="st-avg">–</b><i>average plate height</i></div>
     <div class="stat"><b id="st-min">–</b><i>lowest glass tip (FFL)</i></div>
     <div class="stat"><b id="st-step">–</b><i>max step between neighbours</i></div>
-    <div class="stat"><b id="st-fins">–</b><i>L-glass fins</i></div>
+    <div class="stat"><b id="st-fins">–</b><i>glass fins</i></div>
    </div>
   </div>
 
@@ -163,9 +163,9 @@ td:first-child{color:#8aa0b0;width:46%;padding-right:8px}
    <h3>System</h3>
    <table>
     <tr><td>Panels</td><td><span id="st-p"></span> identical equilateral Cairo pentagons, side 912 mm, 1.38 m² each</td></tr>
-    <tr><td>Lighting</td><td>a share of the fins (50% shown, adjustable) is edge-lit: RGBW LED on top of the L, light shows at the cut bottom edge. The rest stay unlit. Multiple effects</td></tr>
-    <tr><td>Panel plate</td><td>2 in (50.8 mm) thick, opaque; fins hang from the underside, cables fix on top</td></tr>
-    <tr><td>Panel glass</td><td>L-section fins 76.2 × 76.2 mm (3 × 3 in), height adjustable (300–500 mm default), dome profile, 30° cut, 25.4 mm inset from edges</td></tr>
+    <tr><td>Lighting</td><td>a share of the fins (adjustable) is edge-lit: RGBW LED strip in the clamp on top of the glass, light shows at the cut bottom edge. The rest stay unlit. Multiple effects</td></tr>
+    <tr><td>Panel box</td><td>2 in (50.8 mm) deep, 3 mm aluminium sheet with an internal L-profile frame (40 × 30 × 3); fin clamps screw to the underside, lifting rings on welded M10 bosses on top</td></tr>
+    <tr><td>Panel glass</td><td>straight glass sheets 101.6 × 5 mm (4 in), height adjustable (300–500 mm default), dome profile, 30° cut, on a 152 mm grid with random rotation, 25.4 mm inset from edges, min 22 mm between clamps</td></tr>
     <tr><td>Suspension</td><td>5 cables per panel, straight up, then to one winch box in the ceiling void</td></tr>
     <tr><td>Globes</td><td><span id="st-g"></span>, wire in the gap between two panels, always below the glass, own winch, DALI, 2700–3000K</td></tr>
     <tr><td>Motorised axes</td><td><span id="st-m"></span> (panels + globes)</td></tr>
@@ -180,7 +180,8 @@ td:first-child{color:#8aa0b0;width:46%;padding-right:8px}
    <div class="issue"><b>Globe sizes.</b> Ø500 / Ø350 / Ø200 split is assumed (9 / 18 / 18). Quantities not in the spec.</div>
    <div class="issue"><b>128 winches.</b> One per panel is a lot of ceiling load and control. Grouping panels could cut this.</div>
    <div class="issue"><b>Edge panels</b> overhang the oval; their cable points need structure above.</div>
-   <div class="issue ok"><b>Model assumptions.</b> Ceiling at about 10.4 m, panel plate travel +5.5 to +8.75 m, globe travel from +4.2 m up to just under the glass, fin sheet 6 mm. All adjustable in the source.</div>
+   <div class="issue"><b>Winch capacity.</b> Panel ≈ 68 kg (62 kg from the STEP model + 10%). Wahlberg Winch 50 is rated 50 kg on one cable; each panel has 5 cables. Winch arrangement to be decided.</div>
+   <div class="issue ok"><b>Model assumptions.</b> Ceiling at about 10.4 m, panel plate travel +5.5 to +8.75 m, globe travel from +4.2 m up to just under the glass, glass sheet 5 mm. All adjustable in the source.</div>
   </div>
  </div>
 </div>
@@ -5378,7 +5379,9 @@ var CEIL_Y = 10.4;                     // structural ceiling (m FFL), assumed
 var PLATE_MIN = 5.5, PLATE_MAX = 8.75; // panel plate travel (m FFL)
 var GLOBE_LOW = 4.2;  // lowest globe centre; globes always stay below the glass
 var TAN30 = Math.tan(Math.PI/6);
-var LEG = 0.0762, TH = 0.006, PLATE_T = 0.0508; // plate 2 in thick
+var LEG = 0.1016, TH = 0.005, PLATE_T = 0.0508; // straight glass sheet 4 in x 5 mm; panel = 2 in aluminium box
+var FLANGE = 0.0155, GAPMIN = 0.022, INSET = 0.0254; // clamp flange around glass, min gap between clamps, inset from panel edge
+var PANEL_KG = 62.1; // from the STEP model (3 mm aluminium box + L-frame, 56 fins), before +10%
 
 /* ---------- helpers ---------- */
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -5527,7 +5530,8 @@ function platePolygon(p){
   return out;
 }
 // build plates once
-var plateMat=new THREE.MeshLambertMaterial({color:0x22363d,side:THREE.DoubleSide});
+var PLATE_COL=0x9aa3ab;   // 3 mm aluminium box, 2 in deep
+var plateMat=new THREE.MeshLambertMaterial({color:PLATE_COL,side:THREE.DoubleSide});
 panels.forEach(function(p){
   var poly=p.pts.map(function(q){return [p.cx+(q[0]-p.cx)*0.992,p.cy+(q[1]-p.cy)*0.992];});
   var sh=new THREE.Shape(poly.map(function(q){return new THREE.Vector2(q[0]-p.cx,q[1]-p.cy);}));
@@ -5542,7 +5546,7 @@ panels.forEach(function(p){
 
 /* fins */
 var finsOn=true;
-var finMat=[]; var seedBase=7, spacing=0.108, LIT=0.75;
+var finMat=[]; var seedBase=7, spacing=0.152, LIT=0.75;   // spacing = hex grid pitch
 var litMat=new THREE.ShaderMaterial({
   transparent:true,side:THREE.DoubleSide,depthWrite:false,
   uniforms:{uRGBW:{value:new THREE.Vector4(0.1,0.5,0.8,0.2)},uLit:{value:0.5},uTime:{value:0},uMode:{value:0},uGlow:{value:1},uOpacity:{value:0.62},uBase:{value:new THREE.Color(0x1d7a68)}},
@@ -5571,40 +5575,72 @@ var litMat=new THREE.ShaderMaterial({
     ' float a=clamp(uOpacity+g*0.35*uGlow,0.0,1.0);gl_FragColor=vec4(col,a);}'].join('\n')
 });
 function finH(x,y,hn){var rn=Math.sqrt(Math.pow(x/A_EL,2)+Math.pow(y/B_EL,2));var prof=Math.max(0,1-rn*rn);var h=S.hmax-S.dome*(S.hmax-S.hmin)*(1-prof)+hn*0.03;return clamp(h,0.12,S.hmax+0.02);}
+function segDist(p1,p2,q1,q2){ // shortest distance between 2 segments (2D)
+  function dot(a,b){return a[0]*b[0]+a[1]*b[1];}
+  var d1=[p2[0]-p1[0],p2[1]-p1[1]],d2=[q2[0]-q1[0],q2[1]-q1[1]],r=[p1[0]-q1[0],p1[1]-q1[1]];
+  var a=dot(d1,d1),e=dot(d2,d2),f=dot(d2,r),c=dot(d1,r),b=dot(d1,d2),den=a*e-b*b,s=0,u=0;
+  s=den>1e-12?clamp((b*f-c*e)/den,0,1):0;u=(b*s+f)/e;
+  if(u<0){u=0;s=clamp(-c/a,0,1);}else if(u>1){u=1;s=clamp((b-c)/a,0,1);}
+  var dx=p1[0]+d1[0]*s-(q1[0]+d2[0]*u),dy=p1[1]+d1[1]*s-(q1[1]+d2[1]*u);return Math.hypot(dx,dy);
+}
 function placeFins(p,idx){
+  // straight glass sheets on a uniform hex grid (pitch = spacing), random rotation, clamps never closer than GAPMIN
   var rng=mulberry(seedBase*1000+idx*17+3);
   var pts=p.pts,n=5;
   function insideDist(x,y){var m=9;for(var k=0;k<n;k++){var a=pts[k],b=pts[(k+1)%n];var ex=b[0]-a[0],ey=b[1]-a[1],l=Math.hypot(ex,ey);var d=(ex*(y-a[1])-ey*(x-a[0]))/l;if(d<m)m=d;}return m;}
   var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;pts.forEach(function(q){minx=Math.min(minx,q[0]);maxx=Math.max(maxx,q[0]);miny=Math.min(miny,q[1]);maxy=Math.max(maxy,q[1]);});
-  var placed=[];var EDGE=0.0254+0.058;
-  for(var it=0;it<260;it++){
-    var best=null,bd=-1;
-    for(var c=0;c<14;c++){var x=minx+rng()*(maxx-minx),y=miny+rng()*(maxy-miny);if(insideDist(x,y)<EDGE)continue;
-      var d=9;for(var j=0;j<placed.length;j++){var dd=Math.hypot(x-placed[j][0],y-placed[j][1]);if(dd<d)d=dd;}
-      if(d>bd){bd=d;best=[x,y];}}
-    if(best&&bd>=spacing)placed.push(best);
+  var HL=LEG/2+FLANGE,RR=TH/2+FLANGE,EDGE=INSET+RR*1.42;
+  var ox=rng()*spacing,oy=rng()*spacing,placed=[];
+  for(var j=0,y=miny-oy;y<maxy+spacing;y+=spacing*0.8660254,j++){
+    for(var x=minx-ox+(j%2?spacing/2:0);x<maxx+spacing;x+=spacing){
+      if(insideDist(x,y)<EDGE)continue;
+      for(var tr=0;tr<40;tr++){
+        var a=rng()*6.2832,ux=Math.cos(a)*HL,uy=Math.sin(a)*HL,e1=[x-ux,y-uy],e2=[x+ux,y+uy];
+        if(insideDist(e1[0],e1[1])<EDGE||insideDist(e2[0],e2[1])<EDGE)continue;
+        var ok=true;for(var k=0;k<placed.length&&ok;k++){var P=placed[k];if(Math.hypot(P.q[0]-x,P.q[1]-y)>0.4)continue;if(segDist(e1,e2,P.e1,P.e2)<2*RR+GAPMIN)ok=false;}
+        if(ok){placed.push({q:[x,y],a:a,e1:e1,e2:e2});break;}
+      }
+    }
   }
-  p.fd=placed.map(function(q){return {q:q,a:rng()*6.2832,cd:rng()*6.2832,rnd:rng(),hn:rng()-0.5};});
+  p.fd=placed.map(function(P){return {q:P.q,a:P.a,cd:rng()*6.2832,rnd:rng(),hn:rng()-0.5};});
   p.fr=p.fd.map(function(f){return f.rnd;});p.fins=placed.length;
 }
 function makeGeo(p){
+  // straight glass sheet LEG x TH, hanging from the box underside, 30 deg cut across the width at the bottom
   var Lt={pos:[],g:[],f:[]};
-  var hl=LEG/2;
-  var outline=[[-hl,-hl],[hl,-hl],[hl,-hl+TH],[-hl+TH,-hl+TH],[-hl+TH,hl],[-hl,hl]];
-  var rectA=[[-hl,-hl],[hl,-hl],[hl,-hl+TH],[-hl,-hl+TH]];
-  var rectB=[[-hl,-hl+TH],[-hl+TH,-hl+TH],[-hl+TH,hl],[-hl,hl]];
+  var hl=LEG/2,ht=TH/2;
+  var outline=[[-hl,-ht],[hl,-ht],[hl,ht],[-hl,ht]];
   p.fd.forEach(function(F){
-    var q=F.q,h=finH(q[0],q[1],F.hn),a=F.a,ca=Math.cos(a),sa=Math.sin(a),dx=Math.cos(F.cd),dz=Math.sin(F.cd),rnd=F.rnd;
+    var q=F.q,h=finH(q[0],q[1],F.hn),a=F.a,ca=Math.cos(a),sa=Math.sin(a),sg=Math.cos(F.cd)>=0?1:-1,rnd=F.rnd;
     var lx=q[0]-p.cx,lz=-(q[1]-p.cy);
-    function top(pt){return [lx+pt[0]*ca-pt[1]*sa,0,lz+pt[0]*sa+pt[1]*ca];}
-    function bot(pt){var X=pt[0]*ca-pt[1]*sa,Z=pt[0]*sa+pt[1]*ca;var drop=TAN30*Math.max(0,X*dx+Z*dz+0.055);return [lx+X,-(h-drop),lz+Z];}
+    function top(pt){return [lx+pt[0]*ca-pt[1]*sa,-0.011,lz+pt[0]*sa+pt[1]*ca];}
+    function bot(pt){var X=pt[0]*ca-pt[1]*sa,Z=pt[0]*sa+pt[1]*ca;var drop=TAN30*(sg*pt[0]+hl);return [lx+X,-(h-drop),lz+Z];}
     function tri(A,B,C){[A,B,C].forEach(function(v){Lt.pos.push(v[0],v[1],v[2]);Lt.g.push(0.1+0.9*Math.pow(clamp(-v[1]/h,0,1),1.6));Lt.f.push(q[0],-q[1],rnd);});}
     function quad(A,B,C,D){tri(A,B,C);tri(A,C,D);}
-    [rectA,rectB].forEach(function(r){quad(top(r[0]),top(r[1]),top(r[2]),top(r[3]));quad(bot(r[0]),bot(r[1]),bot(r[2]),bot(r[3]));});
-    for(var k=0;k<6;k++){var a1=outline[k],b1=outline[(k+1)%6];quad(top(a1),top(b1),bot(b1),bot(a1));}
+    quad(top(outline[0]),top(outline[1]),top(outline[2]),top(outline[3]));quad(bot(outline[0]),bot(outline[1]),bot(outline[2]),bot(outline[3]));
+    for(var k=0;k<4;k++){var a1=outline[k],b1=outline[(k+1)%4];quad(top(a1),top(b1),bot(b1),bot(a1));}
   });
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(Lt.pos,3));g.computeVertexNormals();
   g.setAttribute('aG',new THREE.Float32BufferAttribute(Lt.g,1));g.setAttribute('aF',new THREE.Float32BufferAttribute(Lt.f,3));return g;
+}
+var clampMat=new THREE.MeshLambertMaterial({color:0xb9c0c7,side:THREE.DoubleSide});
+function makeClampGeo(p){
+  // aluminium clamp channel (body 22 mm deep) + flange under the box, one per fin
+  var pos=[];
+  function box(lx,lz,a,hx,hz,y0,y1){
+    var ca=Math.cos(a),sa=Math.sin(a);
+    var c=[[-hx,-hz],[hx,-hz],[hx,hz],[-hx,hz]].map(function(q){return [lx+q[0]*ca-q[1]*sa,lz+q[0]*sa+q[1]*ca];});
+    function v(i,y){return [c[i][0],y,c[i][1]];}
+    function quad(A,B,C,D){pos.push.apply(pos,A.concat(B,C,A,C,D));}
+    quad(v(0,y0),v(1,y0),v(2,y0),v(3,y0));
+    for(var k=0;k<4;k++){var k2=(k+1)%4;quad(v(k,y0),v(k2,y0),v(k2,y1),v(k,y1));}
+  }
+  p.fd.forEach(function(F){
+    var lx=F.q[0]-p.cx,lz=-(F.q[1]-p.cy),a=-F.a;
+    box(lx,lz,F.a,LEG/2+FLANGE,TH/2+FLANGE,-0.003,0);
+    box(lx,lz,F.a,LEG/2+0.005,TH/2+0.005,-0.022,-0.003);
+  });
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;
 }
 function buildFins(p,idx){placeFins(p,idx);return {l:makeGeo(p)};}
 function regenGeo(){panels.forEach(function(p){var g=makeGeo(p);p.litMesh.geometry.dispose();p.litMesh.geometry=g;});}
@@ -5619,6 +5655,8 @@ function rebuildFins(){
     var g=buildFins(p,i);
     var lm=new THREE.Mesh(g.l,litMat);lm.userData={panel:p};p.litMesh=lm;p.finMesh=lm;p.group.add(lm);
     lm.visible=finsOn;
+    if(p.clampMesh){p.group.remove(p.clampMesh);p.clampMesh.geometry.dispose();}
+    p.clampMesh=new THREE.Mesh(makeClampGeo(p),clampMat);p.clampMesh.visible=finsOn;p.group.add(p.clampMesh);
     total+=p.fins;});
   S.finTotal=total;updateLitLabel();
 }
@@ -5635,12 +5673,24 @@ var mm=new THREE.Matrix4();
 panels.forEach(function(p,i){mm.setPosition(p.cx,YC,-p.cy);motorMesh.setMatrixAt(i,mm);});
 globes.forEach(function(g,i){mm.setPosition(g.x,YC,-g.y);motorMesh.setMatrixAt(panels.length+i,mm);});
 cableGroup.add(motorMesh);
+var HOOK_N=panels.length*5;
+var hookBody=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.014,0.016,0.034,14),new THREE.MeshLambertMaterial({color:0xe8b21c}),HOOK_N);
+var hookBail=new THREE.InstancedMesh(new THREE.TorusGeometry(0.0155,0.0028,6,18),new THREE.MeshLambertMaterial({color:0xe8b21c}),HOOK_N);
+hookBody.frustumCulled=hookBail.frustumCulled=false;scene.add(hookBody);scene.add(hookBail);
+var hm=new THREE.Matrix4(),hq=new THREE.Quaternion(),hs=new THREE.Vector3(1,1.3,1),hv=new THREE.Vector3(),hup=new THREE.Vector3(0,1,0);
+function placeHooks(){
+  panels.forEach(function(p,i){for(var k=0;k<5;k++){var c=cablePts[i][k],n=i*5+k;
+    hm.makeTranslation(c[0],p.y+PLATE_T+0.032,-c[1]);hookBody.setMatrixAt(n,hm);
+    hq.setFromAxisAngle(hup,Math.atan2(c[1]-p.cy,c[0]-p.cx));hv.set(c[0],p.y+PLATE_T+0.072,-c[1]);hm.compose(hv,hq,hs);hookBail.setMatrixAt(n,hm);}});
+  hookBody.instanceMatrix.needsUpdate=true;hookBail.instanceMatrix.needsUpdate=true;
+}
 var cordGeo=new THREE.BufferGeometry();var cordPos=new Float32Array(globes.length*2*3);cordGeo.setAttribute('position',new THREE.BufferAttribute(cordPos,3));
 var cordLines=new THREE.LineSegments(cordGeo,new THREE.LineBasicMaterial({color:0xe8d9a8,transparent:true,opacity:0.8}));cordLines.frustumCulled=false;cableGroup.add(cordLines);
 
 /* globes */
 var glowTex=(function(){var cv=document.createElement('canvas');cv.width=cv.height=128;var g=cv.getContext('2d');var gr=g.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(255,236,190,0.9)');gr.addColorStop(0.35,'rgba(255,214,150,0.28)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(cv);})();
 var pr=mulberry(99);
+var capMat=new THREE.MeshStandardMaterial({color:0xd8dcdf,roughness:0.35,metalness:0.8});
 function pebble(r){
   var geo=new THREE.SphereGeometry(r,44,30),pos=geo.attributes.position,v=new THREE.Vector3();
   var ws=[];for(var k=0;k<4;k++){var d=new THREE.Vector3(pr()-0.5,pr()-0.5,pr()-0.5).normalize();ws.push({d:d,f:0.7+pr()*0.9,ph:pr()*6.28,a:0.025+pr()*0.035});}
@@ -5655,9 +5705,10 @@ function pebble(r){
 }
 globes.forEach(function(g){
   var mat=new THREE.MeshStandardMaterial({color:0xfff5e0,emissive:0xffd9a0,emissiveIntensity:0.9,roughness:0.5,metalness:0});
-  var m=new THREE.Mesh(pebble(g.r),mat);m.rotation.set(pr()*6.28,pr()*6.28,pr()*6.28);m.scale.set(0.9+pr()*0.2,0.9+pr()*0.15,0.9+pr()*0.2);m.userData={globe:g};
+  var m=new THREE.Mesh(pebble(g.r),mat);m.rotation.set(0,pr()*6.28,0);var sv=0.96+pr()*0.08;m.scale.set(sv,sv*0.857/0.93,sv);m.userData={globe:g};   // height = 0.857 x diameter (300 / 350), as the globe STEP
+  var cap=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.016,0.05,16),capMat);cap.position.y=g.r*0.857+0.03;
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0.8}));sp.scale.set(g.r*7,g.r*7,1);
-  var grp=new THREE.Group();grp.add(m);grp.add(sp);grp.position.set(g.x,g.yy,-g.y);globeGroup.add(grp);g.mesh=m;g.grp=grp;g.mat=mat;g.glow=sp;
+  var grp=new THREE.Group();grp.add(m);grp.add(cap);grp.add(sp);grp.position.set(g.x,g.yy,-g.y);globeGroup.add(grp);g.mesh=m;g.grp=grp;g.mat=mat;g.glow=sp;
 });
 
 /* ---------- state ---------- */
@@ -5700,9 +5751,9 @@ function update(dt){
     var d=clamp(tgt-p.y,-vm,vm);p.y+=d;maxv=Math.max(maxv,Math.abs(d)/Math.max(dt,1e-4));
     p.group.position.y=p.y;sum+=p.y;minBot=Math.min(minBot,p.y-S.hmax);
     // cables
-    for(var k=0;k<5;k++){var o=(i*5+k)*6,c=cablePts[i][k];cablePos[o]=c[0];cablePos[o+1]=p.y+PLATE_T;cablePos[o+2]=-c[1];cablePos[o+3]=c[0];cablePos[o+4]=YC;cablePos[o+5]=-c[1];}
+    for(var k=0;k<5;k++){var o=(i*5+k)*6,c=cablePts[i][k];cablePos[o]=c[0];cablePos[o+1]=p.y+PLATE_T+0.095;cablePos[o+2]=-c[1];cablePos[o+3]=c[0];cablePos[o+4]=YC;cablePos[o+5]=-c[1];}
   });
-  cableGeo.attributes.position.needsUpdate=true;
+  cableGeo.attributes.position.needsUpdate=true;placeHooks();
   var step=0;adj.forEach(function(e){step=Math.max(step,Math.abs(panels[e[0]].y-panels[e[1]].y));});
   globes.forEach(function(g,i){
     var lim=1e9;g.nb.forEach(function(p){lim=Math.min(lim,p.y-S.hmax);});
@@ -5714,7 +5765,7 @@ function update(dt){
     var tg=lo+q*(hi-lo);g.yy+=clamp(tg-g.yy,-vm*1.3,vm*1.3);
     if(g.yy>hi)g.yy=hi;
     g.grp.position.y=g.yy;g.mat.emissiveIntensity=0.9*S.gint;g.glow.material.opacity=0.8*clamp(S.gint,0,1.6);
-    cordPos[i*6]=g.x;cordPos[i*6+1]=YC;cordPos[i*6+2]=-g.y;cordPos[i*6+3]=g.x;cordPos[i*6+4]=g.yy+g.r*0.9;cordPos[i*6+5]=-g.y;
+    cordPos[i*6]=g.x;cordPos[i*6+1]=YC;cordPos[i*6+2]=-g.y;cordPos[i*6+3]=g.x;cordPos[i*6+4]=g.yy+g.r*0.857+0.06;cordPos[i*6+5]=-g.y;
   });
   cordGeo.attributes.position.needsUpdate=true;
   stats.avg=sum/panels.length;stats.minBot=minBot;stats.step=step;
@@ -5744,7 +5795,7 @@ var downAt=null;
 canvas.addEventListener('pointerdown',function(e){downAt=[e.clientX,e.clientY];});
 canvas.addEventListener('pointerup',function(e){if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<5)pick(e);downAt=null;});
 function select(o,type){
-  if(S.sel&&S.selType==='panel'){S.sel.plate.material.color.set(0x22363d);S.sel.outline.material.color.set(0x8fd6c8);}
+  if(S.sel&&S.selType==='panel'){S.sel.plate.material.color.set(PLATE_COL);S.sel.outline.material.color.set(0x8fd6c8);}
   if(S.sel&&S.selType==='globe'){S.sel.glow.material.color.set(0xffffff);}
   S.sel=o;S.selType=type;
   var box=el('insp');
@@ -5756,17 +5807,18 @@ function select(o,type){
       '<tr><td>Plate height</td><td id="i-h"></td></tr>'+
       '<tr><td>Area</td><td>'+o.area.toFixed(3)+' m²</td></tr>'+
       '<tr><td>Side</td><td>912 mm (equilateral Cairo)</td></tr>'+
-      '<tr><td>Plate</td><td>50.8 mm (2 in) thick, opaque</td></tr>'+
-      '<tr><td>L-glass fins</td><td>'+o.fins+' pcs, 76.2 × 76.2 mm; '+litOf(o)+' edge-lit</td></tr>'+
+      '<tr><td>Panel box</td><td>2 in (50.8 mm) deep, 3 mm aluminium sheet, internal L-profile frame 40 × 30 × 3</td></tr>'+
+      '<tr><td>Glass fins</td><td>'+o.fins+' pcs, straight sheet 101.6 × 5 mm (4 in); '+litOf(o)+' edge-lit</td></tr>'+
       '<tr><td>Fin height</td><td>'+Math.round(S.hmin*1000)+'–'+Math.round(S.hmax*1000)+' mm (dome), 30° cut</td></tr>'+
-      '<tr><td>Cables</td><td>5, vertical to one winch box</td></tr>'+
+      '<tr><td>Cables</td><td>5, rotating lifting ring on a welded M10 boss at each point, vertical to the winch</td></tr>'+
+      '<tr><td>Weight (est.)</td><td>'+Math.round(PANEL_KG*1.1)+' kg incl. +10% (model: '+PANEL_KG+' kg); Winch 50 is rated 50 kg</td></tr>'+
       '<tr><td>Globes on edges</td><td>'+(o.edgeGlobes.length?o.edgeGlobes.map(function(e){return 'G'+String(e.g.id).padStart(2,'0')+' (Ø'+e.g.size+')';}).join(', '):'none')+'</td></tr>'+
       '<tr><td>Centre (plan)</td><td>'+o.cx.toFixed(2)+', '+o.cy.toFixed(2)+' m</td></tr></table>';
   }else{
     o.glow.material.color.set(0xffee99);
     box.innerHTML='<h4>Globe G'+String(o.id).padStart(2,'0')+'</h4><table>'+
       '<tr><td>Height (centre)</td><td id="i-h"></td></tr>'+
-      '<tr><td>Diameter</td><td>'+o.size+' mm</td></tr>'+
+      '<tr><td>Size</td><td>Ø'+o.size+' × '+Math.round(o.size*0.857)+' mm (pebble), 6 mm white opaque glass</td></tr>'+
       '<tr><td>Position (plan)</td><td>'+o.x.toFixed(2)+', '+o.y.toFixed(2)+' m</td></tr>'+
       '<tr><td>Hangs on</td><td>wire in the gap between 2 panels (edge midpoint)</td></tr>'+
       '<tr><td>Rule</td><td>always below the glass tips of both panels</td></tr>'+
@@ -5813,8 +5865,8 @@ el('play').onclick=function(){S.playing=!S.playing;el('play').textContent=S.play
 el('pal').onchange=function(){S.palette=el('pal').value;el('palnote').style.display=S.palette==='som'?'block':'none';};
 el('gmode').onchange=function(){S.gmode=el('gmode').value;};
 function tog(id,fn){el(id).onchange=function(){fn(el(id).checked);};}
-tog('t-fins',function(v){finsOn=v;panels.forEach(function(p){p.finMesh.visible=p.litMesh.visible=v;});});
-tog('t-plates',function(v){panels.forEach(function(p){p.plate.visible=v;});});
+tog('t-fins',function(v){finsOn=v;panels.forEach(function(p){p.finMesh.visible=p.litMesh.visible=v;if(p.clampMesh)p.clampMesh.visible=v;});});
+tog('t-plates',function(v){panels.forEach(function(p){p.plate.visible=v;});hookBody.visible=hookBail.visible=v;});
 tog('t-cables',function(v){cableGroup.visible=v;});
 tog('t-ceil',function(v){ceiling.visible=v;});
 var figsOn=false;tog('t-figs',function(v){figsOn=v;});
